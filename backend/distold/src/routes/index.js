@@ -1,0 +1,28 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const authRoutes_1 = __importDefault(require("./authRoutes"));
+const userRoutes_1 = __importDefault(require("./userRoutes"));
+const superadminRoutes_1 = __importDefault(require("./superadminRoutes"));
+const ambassadorRoutes_1 = __importDefault(require("./ambassadorRoutes"));
+const contributionTypeRoutes_1 = __importDefault(require("./contributionTypeRoutes"));
+const contributionDetailsRoutes_1 = __importDefault(require("./contributionDetailsRoutes"));
+const helpRoutes_1 = __importDefault(require("./helpRoutes"));
+const analyticsRoutes_1 = __importDefault(require("./analyticsRoutes"));
+const leaderboardRoutes_1 = __importDefault(require("./leaderboardRoutes"));
+const leaderboardController_1 = require("../controllers/leaderboardController");
+const router = (0, express_1.Router)();
+router.use("/auth", authRoutes_1.default);
+router.use("/users", userRoutes_1.default);
+router.use("/superadmin", superadminRoutes_1.default);
+router.use("/ambassador", ambassadorRoutes_1.default);
+router.use("/contribution", contributionTypeRoutes_1.default);
+router.use("/submit", contributionDetailsRoutes_1.default);
+router.use("/help", helpRoutes_1.default);
+router.use("/analytics", analyticsRoutes_1.default);
+router.use("/my-leaderboard", leaderboardRoutes_1.default);
+router.get("/leaderboard/top10", leaderboardController_1.getTop10Contributors);
+exports.default = router;

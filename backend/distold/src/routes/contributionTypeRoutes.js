@@ -1,0 +1,13 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const contributionTypeController_1 = require("../controllers/contributionTypeController");
+const authMiddleware_1 = require("../middlewares/authMiddleware");
+const router = (0, express_1.Router)();
+router.post("/contribution-type", authMiddleware_1.authenticate, contributionTypeController_1.createContributionType);
+router.get("/contribution-types", authMiddleware_1.authenticate, contributionTypeController_1.getContributionTypes);
+router.put("/contribution-type/:id", authMiddleware_1.authenticate, contributionTypeController_1.updateContributionType);
+router.delete("/contribution-type/:id", authMiddleware_1.authenticate, contributionTypeController_1.deleteContributionType);
+router.get("/contribution-types/admin-wise", authMiddleware_1.authenticate, contributionTypeController_1.getContributionTypesAdminWise);
+router.post("/get-notifications", authMiddleware_1.authenticate, contributionTypeController_1.getNotifications);
+exports.default = router;

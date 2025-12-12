@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const analyticsController_1 = require("../controllers/analyticsController");
+const authMiddleware_1 = require("../middlewares/authMiddleware");
+const router = (0, express_1.Router)();
+router.get("/ambassadors-count", authMiddleware_1.authenticate, analyticsController_1.getAmbassadorCount);
+router.get("/contribution-details-count", authMiddleware_1.authenticate, analyticsController_1.getAdminContributionDetailsCount);
+router.get("/contribution-details-pending", authMiddleware_1.authenticate, analyticsController_1.getPendingContributionDetailsCount);
+router.get("/trends", authMiddleware_1.authenticate, analyticsController_1.getContributionTrends);
+exports.default = router;

@@ -1,0 +1,12 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const ambassadorController_1 = require("../controllers/ambassadorController");
+const authMiddleware_1 = require("../middlewares/authMiddleware");
+const router = (0, express_1.Router)();
+router.post("/ambassador", authMiddleware_1.authenticate, ambassadorController_1.createAmbassador);
+router.get("/ambassadors", authMiddleware_1.authenticate, ambassadorController_1.getAmbassadorList);
+router.put("/ambassador/:id", authMiddleware_1.authenticate, ambassadorController_1.updateAmbassador);
+router.delete("/ambassador/:id", authMiddleware_1.authenticate, ambassadorController_1.deleteAmbassador);
+router.get("/ambassador/ambassador-count", ambassadorController_1.getTotalAmbassadorCount);
+exports.default = router;

@@ -1,0 +1,260 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap'); */
+@import url('https://fonts.googleapis.com/css2?family=Glacial+Indifference:wght@400&display=swap');
+
+
+:root {
+  --font-francy-bold: 'FrancyBold', sans-serif;
+  --font-glacial-indifference: 'Glacial Indifference', sans-serif;
+}
+
+/* Class for headings using Francy Bold */
+.font-heading {
+  font-family: var(--font-francy-bold);
+  font-weight: bold;
+  letter-spacing: 0.05em;
+}
+
+/* Class for regular text using Glacial Indifference */
+.font-text {
+  font-family: var(--font-glacial-indifference);
+  font-weight: 400;
+}
+
+
+@font-face {
+  font-family: 'FrancyBold';
+  src: url('./assests/font/Francy.ttf') format('truetype');
+  font-weight: bold;
+  font-style: normal;
+}
+
+
+
+:root {
+  --background: hsl(240, 18%, 16%);
+  --foreground: hsl(0, 0%, 100%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(193, 100%, 50%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(283, 54%, 39%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 3.7%, 15.9%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+  --radius: 0.5rem;
+  
+  /* Qubic specific colors */
+  --qubic-navy: hsl(240, 18%, 16%);
+  --qubic-blue: hsl(193, 100%, 50%);
+  --qubic-purple: hsl(283, 54%, 39%);
+  --qubic-gray: hsl(0, 0%, 65%);
+  
+  /* Chart colors */
+  --chart-1: hsl(193, 100%, 50%);
+  --chart-2: hsl(283, 54%, 39%);
+  --chart-3: hsl(142, 76%, 36%);
+  --chart-4: hsl(45, 93%, 47%);
+  --chart-5: hsl(0, 72%, 51%);
+}
+
+.dark {
+  --background: hsl(240, 18%, 16%);
+  --foreground: hsl(0, 0%, 100%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(193, 100%, 50%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(283, 54%, 39%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 3.7%, 15.9%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-glacial-indifference);
+  }
+
+  .neon-glow {
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+  }
+
+  .neon-glow:hover {
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.8);
+  }
+
+  .gradient-bg {
+    background: linear-gradient(135deg, #302A36 0%, #7B2CBF 100%);
+  }
+  
+  /* Responsive sidebar styles */
+  .sidebar-transition {
+    transition: transform 0.3s ease-in-out;
+  }
+  
+  /* Prevent horizontal scroll on mobile */
+  @media (max-width: 768px) {
+    body {
+      overflow-x: hidden;
+    }
+    
+    .dashboard-container {
+      overflow-x: hidden;
+    }
+  }
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Enhanced hover effects */
+.hover-lift {
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Theme-specific animations */
+[data-theme="light"] .hover-lift:hover {
+  box-shadow: 0 8px 25px rgba(48, 42, 54, 0.1);
+}
+
+[data-theme="dark"] .hover-lift:hover {
+  box-shadow: 0 8px 25px rgba(0, 212, 255, 0.2);
+}
+
+:root {
+  --color-bg-dark: #302A36;
+  --color-bg-light: #FEF8E8;
+  --color-text-dark: #FEF8E8;
+  --color-text-light: #302A36;
+}
+
+[data-theme="dark"] body, body[data-theme="dark"] {
+  background: var(--color-bg-dark);
+  color: var(--color-bg-light);
+}
+[data-theme="light"] body, body[data-theme="light"] {
+  background: var(--color-bg-light);
+  color: var(--color-text-light);
+}
+
+[data-theme="light"] h1,
+[data-theme="light"] h2,
+[data-theme="light"] h3,
+[data-theme="light"] h4,
+[data-theme="light"] h5,
+[data-theme="light"] h6 {
+  color: var(--color-text-light);
+}
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6 {
+  color: var(--color-bg-light);
+}
+
+[data-theme="light"] .text-white {
+  color: var(--color-text-light) !important;
+}
+[data-theme="dark"] .text-white {
+  color: var(--color-bg-light) !important;
+}
+
+[data-theme="light"] [class*="bg-\[#302A36\]"],
+[data-theme="light"] .bg-\[#302A36\] {
+  background-color: var(--color-text-light) !important;
+}
+
+[data-theme="light"] [class*="bg-\[#302A36\]"],
+[data-theme="light"] .bg-\[#302A36\] {
+  background-color: var(--color-text-light) !important;
+}
+
+[data-theme="light"] [class*="bg-\[#302A36\]"],
+[data-theme="light"] .bg-\[#302A36\] {
+  background-color: var(--color-text-light) !important;
+}
+
+[data-theme="light"] .font-heading {
+  color: var(--color-text-light);
+}
+
+[data-theme="light"] .bg-white {
+  background-color: var(--color-bg-light) !important;
+}
+
+[data-theme="light"] [class*="bg-\[#302A36\]"],
+[data-theme="light"] .bg-\[#302A36\] {
+  background-color: var(--color-text-light) !important;
+}
+
+body, html {
+  overflow-x: hidden;
+}
+
+[data-theme] body, body[data-theme] {
+  overflow-x: hidden;
+}

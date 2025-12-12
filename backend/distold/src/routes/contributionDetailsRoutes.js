@@ -1,0 +1,17 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const contributionDetailsController_1 = require("../controllers/contributionDetailsController");
+const authMiddleware_1 = require("../middlewares/authMiddleware");
+const router = (0, express_1.Router)();
+router.post("/contribution-details", authMiddleware_1.authenticate, contributionDetailsController_1.createContributionDetail);
+router.get("/contribution-details", authMiddleware_1.authenticate, contributionDetailsController_1.getMyContributions);
+router.get("/admin/contribution-details", authMiddleware_1.authenticate, contributionDetailsController_1.getAdminContributions);
+router.put("/contribution-details/:id/status", authMiddleware_1.authenticate, contributionDetailsController_1.updateContributionStatus);
+router.delete("/contribution-details/:id", authMiddleware_1.authenticate, contributionDetailsController_1.deleteContributionDetail);
+router.put("/contribution-details/:id/points", authMiddleware_1.authenticate, contributionDetailsController_1.updateContributionPoints);
+router.get("/contribution-details/stats", authMiddleware_1.authenticate, contributionDetailsController_1.getMyContributionStats);
+router.get("/contribution-details/contribution-details-count", contributionDetailsController_1.getTotalContributionDetailsCount);
+router.get("/contribution-details/growth-this-week", contributionDetailsController_1.getGrowthThisWeek);
+router.get("/contribution-details/get-my-performance", authMiddleware_1.authenticate, contributionDetailsController_1.getMyPerformance);
+exports.default = router;
